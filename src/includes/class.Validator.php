@@ -20,7 +20,7 @@ class Validator
      */
     public static function IsString($value)
     {
-        return preg_match("/^[^\x-\x1F]+$/", $value);
+        return preg_match('/^[^\x00-\x1F]+$/', $value);
     }
 
     /**
@@ -404,7 +404,7 @@ class Validator
     public static function IsText($value)
     {
         return
-            preg_match("/^([^\x-\x1F]|[\r\n\t])+$/", $value);
+            preg_match('/^([^\x00-\x1F]|[\r\n\t])+$/', $value);
     }
 
     /**

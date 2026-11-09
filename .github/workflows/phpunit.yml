@@ -7,7 +7,7 @@ on:
 jobs:
   test:
     name: PHPUnit PHP ${{ matrix.php }}${{ matrix.deps == 'latest' && ' (latest dependencies)' || '' }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
 
     strategy:
       # report every PHP version, not only the first failing one

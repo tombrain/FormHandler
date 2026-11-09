@@ -18,7 +18,7 @@ final class formhandler_ValidatorTest extends FormhandlerTestCase
     public static function values(): array
     {
         $cases = [
-            'IsString' => [['text', true], ['with space', true], ["line\nbreak", false], ["tab\t", false]],
+            'IsString' => [['text', true], ['with space', true], ["line\nbreak", false], ["tab\t", false], ["nul\x00", false]],
             'IsAlpha' => [['abcXYZ', true], ['abc1', false], ['ab c', false], ['äöü', false]],
             'IsDigit' => [['0123', true], ['12a', false], ['-1', false], ['1.5', false]],
             'IsAlphaNum' => [['abc123', true], ['abc_123', false], ['abc 123', false]],
@@ -29,7 +29,7 @@ final class formhandler_ValidatorTest extends FormhandlerTestCase
             'IsPassword' => [['Secret!123', true], ['with space', false], ['ümlaut', false]],
             'IsURL' => [['example.org', true], ['www.example.org', true], ['https://www.example.org', true], ['https://example.org/path?x=1', true], ['example', false], ['exa mple.org', false]],
             'IsEmail' => [['anna@example.org', true], ['anna.meyer@sub.example.co.uk', true], ['anna@', false], ['@example.org', false], ['anna@example', false], ['an na@example.org', false]],
-            'IsText' => [['text', true], ["line\nbreak\r\n\ttab", true], ["bell\x07", false]],
+            'IsText' => [['text', true], ["line\nbreak\r\n\ttab", true], ["bell\x07", false], ["nul\x00", false]],
             'IsPostcode' => [['1234 AB', true], ['1234AB', true], ['0123 AB', false], ['12345', false]],
             'IsPhone' => [['0201234567', true], ['020-1234567', true], ['020 123 45 67', true], ['12345', false], ['02012345678', false]],
             'IsIp' => [['192.168.0.1', true], ['192.168.0.1:8080', true], ['192.168.0', false], ['192.168.0x1', false], ['256.1.1.1', false]],

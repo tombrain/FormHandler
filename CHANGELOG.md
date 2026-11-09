@@ -4,6 +4,19 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project follows [Semantic Versioning](https://semver.org/).
 
+## [4.8.2] - 2026-11-09
+
+### Fixed
+
+- `IsString` and `IsText` (and their optional variants) failed with
+  "preg_match(): Compilation failed: digits missing after \x" on newer PCRE2 versions
+  (e.g. Ubuntu 26.04). The pattern used `\x-\x1F` instead of `\x00-\x1F`; older PCRE
+  versions silently read `\x` as `\x00`.
+
+### Changed
+
+- GitHub Actions runs on Ubuntu 26.04, so the tests use the newer PCRE2 as well.
+
 ## [4.8.1] - 2026-11-01
 
 ### Fixed
