@@ -23,8 +23,14 @@ function request(string $url, ?array $post = null): array
         $options['http']['content'] = http_build_query($post);
     }
 
+    if (function_exists('http_clear_last_response_headers')) {
+        http_clear_last_response_headers();
+    }
     $body = @file_get_contents($url, false, stream_context_create($options));
-    $status = isset($http_response_header[0]) && preg_match('/\s(\d{3})\s/', $http_response_header[0], $m) ? (int) $m[1] : 0;
+    $headers = function_exists('http_get_last_response_headers')
+        ? http_get_last_response_headers()
+        : ($http_response_header ?? []);
+    $status = isset($headers[0]) && preg_match('/\s(\d{3})\s/', $headers[0], $m) ? (int) $m[1] : 0;
 
     return [$status, $body === false ? '' : $body];
 }
